@@ -114,4 +114,4 @@ loadReducers();
 
 Now we're ready to call our first component...
 
-[Creating Components]()
+[Creating Components](https://github.com/attack-monkey/zeron/wiki/Creating-Components)
