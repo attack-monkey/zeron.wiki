@@ -158,4 +158,4 @@ And of course - we do the same with childComponent.
 
 Now that we've set up our basic data structure, and added some components - we should learn how to change the state of our application.
 
-[Changing State]()
+[Changing State](https://github.com/attack-monkey/zeron/wiki/Changing-State)
