@@ -72,4 +72,4 @@ Create an index.html
 
 
 
-### Now check out the [Zion Tutorial]()
+### Now check out the [Zeron Tutorial]()
