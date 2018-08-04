@@ -72,4 +72,4 @@ Create an index.html
 
 
 
-### Now check out the [Zeron Tutorial]()
+### Now check out the [Zeron Tutorial](https://github.com/attack-monkey/zeron/wiki/Tutorial-1:--Hello-World,--Hello-Bob)
