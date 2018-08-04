@@ -1,0 +1,75 @@
+Welcome to Zeron, a lightweight functional frontend framework
+
+- Zeron encourages functional programming over oo to reduce state related complexity
+- State is only stored in one place
+- State is immutable - so rather than mutating state, any new state is put on top of an 'undo stack'
+- Zeron omits any propietry html templating - in favour of pure javaScript ${templating}
+- Zeron uses parcel.js as it's bundler of choice - due to it's simple out of the box power.
+
+## Get started
+
+Create your project
+
+```
+
+npm init
+
+```
+
+Install parcel globally to use parcel from the CLI
+
+```
+
+npm i -g parcel
+
+```
+
+In your package - add the start script
+
+```json
+
+"scripts" : {
+    "start": "parcel index.html",
+    ...
+}
+
+```
+
+Now install Zeron
+
+```
+
+npm i zeron
+
+```
+
+To run Zeron locally ...
+
+```
+
+npm start
+
+```
+
+Create an index.html
+
+```html
+
+<html>
+    <head>
+        <title>My Zeron project</title>
+    </head>
+    <body>
+        <!-- Your application's first component-socket -->
+        <div id="entry-socket"></div>
+        
+        <!-- Call index.ts to boot up your javascript / typescript -->
+        <script src="./index.ts"></script> 
+    </body>
+</html>
+
+```
+
+
+
+### Now check out the [Zion Tutorial]()
