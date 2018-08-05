@@ -14,7 +14,7 @@ export function myComponent() {
 
 export function myComponentInner(z) {
   z.component(document.querySelector('#my-socket'), template());
-  z.pushStateRoutes('my-component');
+  z.pushStateRoutes('my-component'); // This will apply pushStateRoutes to <div id="my-component"></div>
 }
 
 ```
