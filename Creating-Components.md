@@ -50,7 +50,7 @@ export default(state) => {
 
 In the `.component.ts` file, `component` takes in the socket and template as arguments. Template is is simply a string of html (or usually a function that returns a string of html) and this is what gets injected into the socket. It's common to pass current application state into the template function as is done above. To get the current application state, just use `getState()`.
 
-> Note that `template` should be a pure function. It should only use arguments that are passed into it, and should always return the same value when passed the same inputs. It should also have no side-effects. In contrast, `component` loads html into a socket, which in itself is a side-effect.
+> Note that `template` should be a pure function. It should only use arguments that are passed into it, and should always return the same value when passed the same inputs. It should also have no side-effects. In contrast, `component` loads html into a socket, which in itself is a side-effect - however, it is a very predictable side-effect (Since both the DOM node and the template are both arguments and the result is the template being injected into the DOM node).
 
 Within `index.ts` now we just need to call our home component...
 
