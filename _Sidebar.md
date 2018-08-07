@@ -4,3 +4,4 @@
   - [Creating Components](https://github.com/attack-monkey/zeron/wiki/Creating-Components)
   - [Changing State](https://github.com/attack-monkey/zeron/wiki/Changing-State)
 - [Tut 2 Routing](https://github.com/attack-monkey/zeron/wiki/Tutorial-2:-Routing)
+- [Tut 3 Text Inputs](https://github.com/attack-monkey/zeron/wiki/Tutorial-3:-Text-Inputs)
