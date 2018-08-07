@@ -3,3 +3,4 @@
   - [Data Flow Set Up](https://github.com/attack-monkey/zeron/wiki/Data-Flow-Set-Up)
   - [Creating Components](https://github.com/attack-monkey/zeron/wiki/Creating-Components)
   - [Changing State](https://github.com/attack-monkey/zeron/wiki/Changing-State)
+- [Tut 2 Routing](https://github.com/attack-monkey/zeron/wiki/Tutorial-2:-Routing)
