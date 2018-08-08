@@ -122,4 +122,52 @@ To save the name to state, we would do something like:
 
 In our `homeComponent` we use `zeron.getInput()` to get the text from the input field. `getInput` actually escapes the content so that any &<>"'/`= characters are escaped. This is to prevent injection attacks from happening.
 
- 
+## Update
+
+As of 1.0.9 we can simplify things by using `zOn`'s placeholders - VALUE and ID.
+
+Now in the home component template, we can drop the id from the input field, and pass 'VALUE' as a param.
+
+```javascript
+
+// home component template
+
+export function template() {
+    return `
+        <div id="home-component">
+            <h1>Home</h1>
+            <input type="text" z-on="keyup" z-bind="name" params="['VALUE']">
+            <div id="name-output-socket"></div>
+        </div>
+    `;
+}
+
+```
+
+This allows the value of the field to be passed to `name` as a `param`.
+
+Now in the component, we can just write...
+
+```javascript
+
+import { zeron } from 'zeron';
+import { template } from './template';
+import { nameOutput } from './name-output/name-output.component';
+
+export function homeComponent() {
+    homeComponentInner(zeron);
+}
+
+export function homeComponentInner(z) {
+    z.component(document.querySelector('#main-router-socket'), template());
+    z.zOn('home-component', {
+        name: (value) => {
+            nameOutput(value ? value : z.getState().name);
+        }
+    });
+    nameOutput(z.getState().name);
+}
+
+```
+
+Done 👍 
