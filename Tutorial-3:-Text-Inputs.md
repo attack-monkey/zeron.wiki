@@ -122,7 +122,7 @@ To save the name to state, we would do something like:
 
 In our `homeComponent` we use `zeron.getInput()` to get the text from the input field. `getInput` actually escapes the content so that any &<>"'/`= characters are escaped. This is to prevent injection attacks from happening.
 
-## Update
+## Update 1.0.9
 
 As of 1.0.9 we can simplify things by using `zOn`'s placeholders - VALUE and ID.
 
