@@ -25,7 +25,6 @@ So we need to create the child component ...
     - template.ts
     / name-output
       - name-output.component.ts
-      - template.ts
 
 ```
 
