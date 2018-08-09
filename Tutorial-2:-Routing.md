@@ -1,5 +1,5 @@
 Zeron uses push-state routing, which allows the app to change routes without reloading the whole page.
-To use push-state routing we first need to use <zeron-a></zeron-a> tags instead of `<a></a>`.
+To use push-state routing we first need to use `<zeron-a></zeron-a>` tags instead of `<a></a>`.
 This keeps the app from trying to reload the page.
 To make the `zeron-a` tags work we also need to apply push-state routes to a component - like so...
 
