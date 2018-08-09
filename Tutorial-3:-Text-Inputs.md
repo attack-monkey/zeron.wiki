@@ -108,7 +108,7 @@ export function homeComponentInner(z) {
 
 ```
 
-... And that's it everything should be working now.
+... And now everything should be working.
 
 To save the name to state, we would do something like:
 
