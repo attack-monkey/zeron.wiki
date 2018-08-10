@@ -1,3 +1,5 @@
+> This page is relevant upto v 1.0.10 but has been replaced thereafter.
+
 There is a classic framework demo where a user enters their name into a text field and it updates a line of text below it. We are going to recreate that.
 
 So... let's say we've set up our project, including our `loadReducers` function.
