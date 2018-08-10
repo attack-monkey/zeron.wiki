@@ -40,7 +40,7 @@ export function template() {
     return `
         <div id="home-component">
             <h1>Home</h1>
-            <input id="name-input" type="text">
+            <input id="name-input" type="text"/>
             <div id="name-output-socket"></div>
         </div>
     `;
@@ -77,9 +77,7 @@ zeron.state().set({
 
 ```
 
-Note that in the `homeComponent` template, we are binding the input field to a name function. We're passing through the field's id on each keyup event.
-
-So in `homeComponent` we need to set up our `zOn` function with our `name` method equipped to take the id. 
+So in `homeComponent` we need to use Rxjs's fromEvent to capture the 'keyup' event. 
 
 Inside, we create a function called `setName`. This function calls the `nameOutput` component with either the content of the input field or if that doesn't exist, it calls the `nameOutput` component with the default `getState().name`. 
 
@@ -90,6 +88,7 @@ Upon the initial load of the component, the `nameOutput` component is called wit
 import { zeron } from 'zeron';
 import { template } from './template';
 import { nameOutput } from './name-output/name-output.component';
+import { fromEvent } from "rxjs/internal/observable/fromEvent";
 
 export function homeComponent() {
     homeComponentInner(zeron);
@@ -97,14 +96,11 @@ export function homeComponent() {
 
 export function homeComponentInner(z) {
     z.component(document.querySelector('#main-router-socket'), template());
-    z.zOn('home-component', {
-        name: (id) => {
-            setName(z.getInput('#' + id));
-            function setName(name) {
-                nameOutput(name ? name : z.getState().name);
-            };
-        }
-    });
+    fromEvent(document.querySelector('#name-input'), 'keyup')
+        .subscribe(() => {
+            const value = zeron.getInput('#name-input');
+            nameOutput(value ? value : zeron.getState().name);
+        });
     nameOutput(z.getState().name);
 }
 
@@ -122,53 +118,5 @@ To save the name to state, we would do something like:
 ## getInput
 
 In our `homeComponent` we use `zeron.getInput()` to get the text from the input field. `getInput` actually escapes the content so that any &<>"'/`= characters are escaped. This is to prevent injection attacks from happening.
-
-## Update 1.0.9
-
-As of 1.0.9 we can simplify things by using `zOn`'s placeholders - VALUE and ID.
-
-Now in the home component template, we can drop the id from the input field, and pass 'VALUE' as a param.
-
-```javascript
-
-// home component template
-
-export function template() {
-    return `
-        <div id="home-component">
-            <h1>Home</h1>
-            <input type="text" z-on="keyup" z-bind="name" params="['VALUE']">
-            <div id="name-output-socket"></div>
-        </div>
-    `;
-}
-
-```
-
-This allows the value of the field to be passed to `name` as a `param`.
-
-Now in the component, we can just write...
-
-```javascript
-
-import { zeron } from 'zeron';
-import { template } from './template';
-import { nameOutput } from './name-output/name-output.component';
-
-export function homeComponent() {
-    homeComponentInner(zeron);
-}
-
-export function homeComponentInner(z) {
-    z.component(document.querySelector('#main-router-socket'), template());
-    z.zOn('home-component', {
-        name: (value) => {
-            nameOutput(value ? value : z.getState().name);
-        }
-    });
-    nameOutput(z.getState().name);
-}
-
-```
 
 Done 👍 
