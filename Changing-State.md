@@ -1,4 +1,4 @@
-This page replaces [Changing State (Archived)](https://github.com/attack-monkey/zeron/wiki/Changing-State-(Archived))
+> This page replaces [Changing State (Archived)](https://github.com/attack-monkey/zeron/wiki/Changing-State-(Archived))
 
 To change the state of our application, we first bind DOM events to functions within our components.
 To do this we're going to import the **Rxjs** reactive programming library.
