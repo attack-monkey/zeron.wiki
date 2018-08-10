@@ -1,3 +1,5 @@
+> This doc is relevant up to 1.0.10
+
 To change the state of our application, we first bind DOM events to functions within our components.
 
 At the moment we have an initial state of 'hello world', which is displayed in our home component.
