@@ -40,7 +40,7 @@ export function template() {
     return `
         <div id="home-component">
             <h1>Home</h1>
-            <input id="name-input" type="text" z-on="keyup" z-bind="name" params="['name-input']">
+            <input id="name-input" type="text">
             <div id="name-output-socket"></div>
         </div>
     `;
