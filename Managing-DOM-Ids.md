@@ -39,6 +39,8 @@ export const domMap = {
 
 As you can see `domMap` is turned into a static config once the file runs. We use `zeron.genId()` to create a unique sequential id, that is appended to a string, and this becomes the id of the DOM element. The map follows the shape of the application.
 
+## Reference the DOM Map
+
 Now within a component, we can get the relevant section of the DOM map and use it throughout the component...
 
 ```javascript
