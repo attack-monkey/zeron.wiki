@@ -1,6 +1,6 @@
 Since Zeron relies heavily on the ids of DOM elements, it would be nice if we could somehow ensure that the ids were unique.
 
-## Create a DOM map
+## Create a DOM Map
 
 Create a config file in `/configs/domMap.config.ts`
 
