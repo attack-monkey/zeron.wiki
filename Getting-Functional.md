@@ -49,4 +49,4 @@ export function onKeyUpOfNameInputSetTempName() {
 
 ```
 
-While Rxjs is great for event streams like above, a functional library such as Ramda is great for transforming values to produce new values. Rxjs is great for asynchronous event handling. Ramda is great for transforming values synchronously.
+While Rxjs is great for event streams like above, a functional library such as Ramda is great for transforming values to produce new values.
