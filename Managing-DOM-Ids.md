@@ -13,15 +13,15 @@ import { zeron } from "zeron";
 export const domMap = {
     index: {
         entrySocket: {
-            id: zeron.genId() + '-socket',
+            id: 'socket-' + zeron.genId() ,
             viewPortComponent: {
-                id: zeron.genId() + '-component',
+                id: 'component-' + zeron.genId(),
                 navBarSocket: {
-                    id: zeron.genId() + '-socket',
-                    nvaBarComponent: { id: zeron.genId() + '-component' }
+                    id: 'socket-' + zeron.genId(),
+                    nvaBarComponent: { id: 'component-' + zeron.genId() }
                 },
                 mainRouterSocket: {
-                    id: zeron.genId() + '-socket',
+                    id: 'socket-' + zeron.genId(),
                     homeComponent: {
                         id: 'component-' + zeron.genId(),
                         nameInput: { id: 'input-' + zeron.genId() },
@@ -36,3 +36,35 @@ export const domMap = {
 };
 
 ```
+
+As you can see `domMap` is turned into a static config once the file runs. We use `zeron.genId()` to create a unique sequential id, that is appended to a string, and this becomes the id of the DOM element. The map follows the shape of the application.
+
+Now within a component, we can get the relevant section of the DOM map and use it throughout the component...
+
+```javascript
+
+...
+const localDomMap = domMap.index.entrySocket.viewPortComponent.mainRouterSocket.homeComponent;
+z.component(document.querySelector('#main-router-socket'), template(localDomMap));
+...
+
+```
+
+... and in the template
+
+```javascript
+
+export function template(localDomMap) {
+    return `
+        <div id="${localDomMap.id}">
+            <h1>Home</h1>
+            <input id="${localDomMap.nameInput.id}" type="text">
+            <div id="${localDomMap.nameOutputSocket.id}"></div>
+            <button id="${localDomMap.saveNameButton.id}">Save</button>
+        </div>
+    `;
+}
+
+```
+
+Using this method we can dynamically create the DOM ids once, and store it to a constant, which is then able to be used throughout the application.
