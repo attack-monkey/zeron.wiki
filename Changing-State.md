@@ -67,7 +67,7 @@ export function homeComponentInner(
     document.querySelector('#entry-socket'),
     template(getState())
   );
-  fromEvent(document.querySelector('#' + localDomMap.nameInput.id), 'keyup')
+  fromEvent(document.querySelector('#push-me'), 'click')
     .subscribe(() => {
       state().set({ greeting: 'hello bob' });
     });
@@ -117,7 +117,7 @@ export function homeComponentInner(
     document.querySelector('#entry-socket'),
     template(getState())
   );
-  fromEvent(document.querySelector('#' + localDomMap.nameInput.id), 'keyup')
+  fromEvent(document.querySelector('#push-me'), 'click')
     .subscribe(() => {
       state().set({ greeting: 'hello bob' });
       homeComponent();
@@ -164,7 +164,7 @@ So we can now rewrite our `zOn` function like so...
 
 ```javascript
 
-fromEvent(document.querySelector('#' + localDomMap.nameInput.id), 'keyup')
+fromEvent(document.querySelector('#push-me'), 'click')
     .subscribe(() => {
       const workingState = dispatch(getState(), { type: 'CHANGE_GREETING', to: 'hello bob' });
       state().set(workingState);
