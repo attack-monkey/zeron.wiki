@@ -160,7 +160,7 @@ So when `dispatch` is called, the following happens:
 
 At this stage, the new state hasn't been stored, so it's only a 'working state'. To set it, we just use `state().set()`, which again doesn't actually set state - but instead makes a new 'Current State' by `unshift`ing it to the Store.
 
-So we can now rewrite our `zOn` function like so...
+So we can now rewrite our `fromEvent` function like so...
 
 ```javascript
 
