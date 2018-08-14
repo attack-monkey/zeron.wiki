@@ -1,4 +1,4 @@
-> Reducers are no longer the best way to change state in Zeron. See 'Changing States'.
+> Reducers are no longer the best way to change state in Zeron. See 'Changing State'.
 
 Reusable Reducers are a way of applying the same treatment to multiple sub-states. 
 
