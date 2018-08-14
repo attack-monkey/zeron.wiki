@@ -4,7 +4,7 @@ In Zeron, it is common for a component to also have a `.functions.ts` file for t
 
 For example, we could create a reusable function that updates state in one function call...
 
-```javscript
+```javascript
 
 export function set(key, value) {
     state().set(
