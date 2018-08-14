@@ -2,13 +2,13 @@ One of the key practices in functional programming is to create more complex fun
 
 In Zeron, it is common for a component to also have a `.functions.ts` file for the functions that are only relevant to the given component, but to also have a `/functions` directory for all the shareable functions that you create along the way.
 
-For example, we could create a reusable function that combines dispatching an action to get a new working state, with the setting of that `workingState` to be the new current state...
+For example, we could create a reusable function that updates state in one function call...
 
 ```javscript
 
-export function setTempName(value) {
-    zeron.state().set(
-      zeron.dispatch(zeron.getState(), { type: 'SET', instance: 'tempName', value: value })
+export function set(key, value) {
+    state().set(
+       iu(getState(), key, value)
     );
 }
 
@@ -22,7 +22,7 @@ export function onKeyUpOfNameInputSetTempName() {
     fromEvent(document.querySelector('#name-input'), 'keyup')
         map(e => zeron.getInput('#name-input'))
         .subscribe(value => {
-            setTempName(value);
+            set('tempName', value);
             nameOutput(value ? value : zeron.getState().name);
         });
 }
@@ -42,7 +42,7 @@ export function onKeyUpOfNameInputSetTempName() {
             map(e => zeron.getInput('#name-input'))
         )
         .subscribe(value => {
-            setTempName(value);
+            set('tempName', value);
             nameOutput(value ? value : zeron.getState().name);
         });
 }
