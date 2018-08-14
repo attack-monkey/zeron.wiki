@@ -38,6 +38,26 @@ zeron.state().set({
 
 ```
 
+## Debug Mode
+
+While developing, it's a good idea to have debug mode on, so that whenever state is updated, it is logged to the console. You can also use `zeron.debug().log()` like you would `console.logs`, however when debugging is set to off, the logs won't print.
+
+```javascript
+
+// index.ts
+
+import { zeron } from 'zeron';
+
+zeron.debug().on();
+
+zeron.store().maxLength(2);
+
+zeron.state().set({
+  greeting: 'hello world'
+});
+
+```
+
 Now we're ready to call our first component...
 
 [Creating Components](https://github.com/attack-monkey/zeron/wiki/Creating-Components)
