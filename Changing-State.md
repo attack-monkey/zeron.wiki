@@ -159,10 +159,7 @@ state().set(
 And now we're all done.
 
 - We set up our project and initial state.
-- We created a Reducer Map and a Reducer function.
 - We created a `homeComponent` that calls a `childComponent`.
 - We made sure that our Components were mockable.
-- We bound a DOM event to a function that in turn dispatched an action to our Reducers.
-- We made a Reducer function that returned a new sub-state for `greeting`.
-- We updated the Current State with our Working State.
+- We bound a DOM event to a function that updated state.
 - We Re-ran the Component to update the view.
