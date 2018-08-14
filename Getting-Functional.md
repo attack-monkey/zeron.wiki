@@ -20,10 +20,10 @@ We could then use that function within another function. The function below is a
 
 export function onKeyUpOfNameInputSetTempName() {
     fromEvent(document.querySelector('#name-input'), 'keyup')
-        map(e => zeron.getInput('#name-input'))
+        map(e => getInput('#name-input'))
         .subscribe(value => {
             set('tempName', value);
-            nameOutput(value ? value : zeron.getState().name);
+            nameOutput(value ? value : getState().name);
         });
 }
 
@@ -39,11 +39,11 @@ export function onKeyUpOfNameInputSetTempName() {
     fromEvent(document.querySelector('#name-input'), 'keyup')
         .pipe(
             debounceTime(1000),
-            map(e => zeron.getInput('#name-input'))
+            map(e => getInput('#name-input'))
         )
         .subscribe(value => {
             set('tempName', value);
-            nameOutput(value ? value : zeron.getState().name);
+            nameOutput(value ? value : getState().name);
         });
 }
 
