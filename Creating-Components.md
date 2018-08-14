@@ -59,7 +59,6 @@ Within `index.ts` now we just need to call our home component...
 // index.ts
 
 import { zeron } from 'zeron';
-import { loadReducers } from './reducers/load-reducers.function';
 import { homeComponent } from './components/home/home.component';
 
 zeron.store().maxLength(2);
@@ -67,8 +66,6 @@ zeron.store().maxLength(2);
 zeron.state().set({
   greeting: 'hello world'
 });
-
-loadReducers();
 
 homeComponent();
 
