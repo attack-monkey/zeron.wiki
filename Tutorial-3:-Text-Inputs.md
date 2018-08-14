@@ -2,7 +2,7 @@
 
 There is a classic framework demo where a user enters their name into a text field and it updates a line of text below it. We are going to recreate that.
 
-So... let's say we've set up our project, including our `loadReducers` function.
+So... let's say we've set up our project.
 We're now going to create a `homeComponent`.
 
 We create the folder and files inside...
