@@ -128,66 +128,31 @@ export function homeComponentInner(
 
 ```
 
-Ok - now everything should be working as expected - but hang on, in 'Data flow Set Up' we created a `greeting` reducer that was meant to be responsible for changing the state of `greeting` - shouldn't we be using that. Yes we should - but first lets talk 'actions and dispatching'.
+Now everything is working, however setting the entire state is going to get pretty hard to manage. It's easy when we're just setting `{ greeting: 'hello bob'}` but what happens when there are other values in state that we want to leave alone?
 
-## Dispatching Actions
+## Immutable Update
 
-Zeron's mechanics works by dispatching actions to reducer functions.  
-An **action** is just a JSON object - with a **type** and some other data.
+Zeron provides a nifty Immutable Update function that takes a state object, where in the object to update, and finally the value to update it to.
 
-Eg.
-
-```
-
-{ type: 'CHANGE_GREETING', to: 'hello bob' }
-
-```
-
-To dispatch an action - just call `zeron.dispatch`...
-
-```
-
-zeron.dispatch(zeron.getState(), { type: 'CHANGE_GREETING', to: 'hello bob' });
-
-```
-
-`dispatch` takes both a `state` argument and `action`. Now remember the Reducer Map from 'Data Flow Set Up'? Reducer Map is made up of a whole bunch of keys. Actually now it only contains one - `greeting`. 
-So when `dispatch` is called, the following happens:
-
-- For each key in the Reducer Map, the matching sub-state along with the action is passed to the dedicated reducer function mapped to that key. So when the `greeting` key is encountered in the Reducer Map, `zeron.getState().greeting` is passed to the `greeting` Reducer function along with the action.
-- Each Reducer function then returns a new sub-state.
-- All the sub-states are merged into one new 'working state'.
-
-At this stage, the new state hasn't been stored, so it's only a 'working state'. To set it, we just use `state().set()`, which again doesn't actually set state - but instead makes a new 'Current State' by `unshift`ing it to the Store.
-
-So we can now rewrite our `fromEvent` function like so...
+Now we can change ...
 
 ```javascript
 
-fromEvent(document.querySelector('#push-me'), 'click')
-    .subscribe(() => {
-      const workingState = dispatch(getState(), { type: 'CHANGE_GREETING', to: 'hello bob' });
-      state().set(workingState);
-      homeComponent();
-    });
+...
+state().set({ greeting: 'hello bob' });
+...
 
 ```
 
-That's all good - but our Reducer Function doesn't actually do anything yet.
-
-We can easily change that though...
+*To...*
 
 ```javascript
 
-// greeting.reducer.ts
-
-export function greeting(state, action) {
-  switch (action.type) {
-    case 'CHANGE_GREETING':
-      return 'hello bob';
-    default: return state;
-  }
-}
+...
+state().set(
+  iu(getState(), 'greeting', 'hello bob')
+);
+...
 
 ```
 
