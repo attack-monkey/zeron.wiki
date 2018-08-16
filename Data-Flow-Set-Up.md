@@ -28,11 +28,11 @@ Next up, we want to load an initial state for an application. As an app grows, t
 
 // index.ts
 
-import { zeron } from 'zeron';
+import { state, store } from "zeron/functions/store.function";
 
-zeron.store().maxLength(2);
+store().maxLength(2);
 
-zeron.state().set({
+state().set({
   greeting: 'hello world'
 });
 
@@ -45,14 +45,14 @@ While developing, it's a good idea to have debug mode on, so that whenever state
 ```javascript
 
 // index.ts
+import { state, store } from "zeron/functions/store.function";
+import { debug } from "zeron/functions/debug.function";
 
-import { zeron } from 'zeron';
+debug().on();
 
-zeron.debug().on();
+store().maxLength(2);
 
-zeron.store().maxLength(2);
-
-zeron.state().set({
+state().set({
   greeting: 'hello world'
 });
 
