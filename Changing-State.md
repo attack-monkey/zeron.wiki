@@ -43,6 +43,7 @@ import { childComponent } from './child/child.component';
 import { fromEvent } from "rxjs/internal/observable/fromEvent";
 import { component } from 'zeron/functions/component.function';
 import { getState, state } from 'zeron/functions/store.function';
+import { $ } from 'zeron/functions/$.function';
 
 
 export function homeComponent() {
@@ -63,10 +64,10 @@ export function homeComponentInner(
     childComponent
 ) {
   component(
-    document.querySelector('#entry-socket'),
+    $('#entry-socket'),
     template(getState())
   );
-  fromEvent(document.querySelector('#push-me'), 'click')
+  fromEvent($('#push-me'), 'click')
     .subscribe(() => {
       state().set({ greeting: 'hello bob' });
     });
@@ -92,6 +93,7 @@ import { childComponent } from './child/child.component';
 import { fromEvent } from "rxjs/internal/observable/fromEvent";
 import { component } from 'zeron/functions/component.function';
 import { getState, state } from 'zeron/functions/store.function';
+import { $ } from 'zeron/functions/$.function';
 
 
 export function homeComponent() {
@@ -112,10 +114,10 @@ export function homeComponentInner(
     childComponent
 ) {
   component(
-    document.querySelector('#entry-socket'),
+    $('#entry-socket'),
     template(getState())
   );
-  fromEvent(document.querySelector('#push-me'), 'click')
+  fromEvent($('#push-me'), 'click')
     .subscribe(() => {
       state().set({ greeting: 'hello bob' });
       homeComponent();
