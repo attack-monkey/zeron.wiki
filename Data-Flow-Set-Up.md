@@ -14,9 +14,9 @@ As a general safe rule, limiting it to 2 is good so we can compare new and previ
 
 // index.ts
 
-import { zeron } from 'zeron';
+import { store } from "zeron/functions/store.function";
 
-zeron.store().maxLength(2);
+store().maxLength(2);
 
 ```
 
