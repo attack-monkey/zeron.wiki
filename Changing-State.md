@@ -19,7 +19,7 @@ export default(state) => {
   return `
     <div id="home-component">
       <h1>${state.greeting}</h1>
-      <button id="push-me">push me</button>
+      <button id="push-me" data-params="['hello bob']">push me</button>
 
       <div id="child-socket"></div>
     </div>
@@ -44,6 +44,7 @@ import { fromEvent } from "rxjs/internal/observable/fromEvent";
 import { component } from 'zeron/functions/component.function';
 import { getState, state } from 'zeron/functions/store.function';
 import { $ } from 'zeron/functions/$.function';
+import { getParams } from 'zeron/functions/get-params.function';
 
 
 export function homeComponent() {
@@ -69,13 +70,15 @@ export function homeComponentInner(
   );
   fromEvent($('#push-me'), 'click')
     .subscribe(() => {
-      state().set({ greeting: 'hello bob' });
+      state().set({ greeting: getParams($('#push-me'))[0] });
     });
 
   childComponent();
 }
 
 ```
+
+> `getParams` gets data from the `data-params` attribute of the passed in element. You'll notice that `data-params` is an array wrapped in double-quotes. `getParams` extracts this as an array. Since there is only one value, we can reference it with `getParams($('#push-me'))[0]`
 
 However, even though we push the button - and the state updates, our view stays the same :(
 
@@ -94,6 +97,7 @@ import { fromEvent } from "rxjs/internal/observable/fromEvent";
 import { component } from 'zeron/functions/component.function';
 import { getState, state } from 'zeron/functions/store.function';
 import { $ } from 'zeron/functions/$.function';
+import { getParams } from 'zeron/functions/get-params.function';
 
 
 export function homeComponent() {
@@ -119,7 +123,7 @@ export function homeComponentInner(
   );
   fromEvent($('#push-me'), 'click')
     .subscribe(() => {
-      state().set({ greeting: 'hello bob' });
+      state().set({ greeting: getParams($('#push-me'))[0] });
       homeComponent();
     });
 
@@ -128,7 +132,7 @@ export function homeComponentInner(
 
 ```
 
-Now everything is working, however setting the entire state is going to get pretty hard to manage. It's easy when we're just setting `{ greeting: 'hello bob'}` but what happens when there are other values in state that we want to leave alone?
+Now everything is working, however setting the entire state is going to get pretty hard to manage. It's easy when we're just setting `{ greeting: getParams($('#push-me')) }` but what happens when there are other values in state that we want to leave alone?
 
 ## Immutable Update
 
@@ -139,7 +143,7 @@ Now we can change ...
 ```javascript
 
 ...
-state().set({ greeting: 'hello bob' });
+state().set({ greeting: getParams($('#push-me'))[0] });
 ...
 
 ```
@@ -150,7 +154,9 @@ state().set({ greeting: 'hello bob' });
 
 ...
 state().set(
-  iu(getState(), 'greeting', 'hello bob')
+  iu(
+    getState(), 'greeting', getParams($('#push-me'))[0]
+  )
 );
 ...
 
