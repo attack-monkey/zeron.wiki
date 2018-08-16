@@ -38,18 +38,18 @@ We can now use fromEvent to capture the 'click' event from the button and do som
 
 // home.component.ts
 
-import { zeron } from 'zeron';
 import template from './template';
 import { childComponent } from './child/child.component';
 import { fromEvent } from "rxjs/internal/observable/fromEvent";
+import { component } from 'zeron/functions/component.function';
+import { getState, state } from 'zeron/functions/store.function';
 
 
 export function homeComponent() {
     return homeComponentInner(
-        zeron.component,
-        zeron.getState,
-        zeron.state,
-        zeron.zOn,
+        component,
+        getState,
+        state,
         template,
         childComponent
     );
@@ -59,7 +59,6 @@ export function homeComponentInner(
     component,
     getState,
     state,
-    zOn,
     template,
     childComponent
 ) {
@@ -88,18 +87,18 @@ However, in this case we do want to change the view of the component we're in. T
 
 // home.component.ts
 
-import { zeron } from 'zeron';
 import template from './template';
 import { childComponent } from './child/child.component';
 import { fromEvent } from "rxjs/internal/observable/fromEvent";
+import { component } from 'zeron/functions/component.function';
+import { getState, state } from 'zeron/functions/store.function';
 
 
 export function homeComponent() {
     return homeComponentInner(
-        zeron.component,
-        zeron.getState,
-        zeron.state,
-        zeron.zOn,
+        component,
+        getState,
+        state,
         template,
         childComponent
     );
@@ -109,7 +108,6 @@ export function homeComponentInner(
     component,
     getState,
     state,
-    zOn,
     template,
     childComponent
 ) {
