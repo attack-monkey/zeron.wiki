@@ -101,7 +101,6 @@ To call the child component, import it into the home component and call it after
 // home.component.ts
 
 ...
-import template from './template';
 import { childComponent } from './child/child.component';
 
 export function homeComponent() {
@@ -127,8 +126,6 @@ The outer function is just a wrapper that returns the inner function, however it
 // home.component.ts
 
 ...
-import template from './template';
-import { childComponent } from './child/child.component';
 
 export function homeComponent() {
     return homeComponentInner(
