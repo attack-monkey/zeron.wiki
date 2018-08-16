@@ -24,12 +24,13 @@ Based on the above structure we can create a home component folder with componen
 
 // home.component.ts
 
-import { zeron } from 'zeron';
+import { component } from "zeron/functions/component.function";
+import { $ } from "zeron/functions/$.function";
 import template from './template';
 
 export function homeComponent() {
-    zeron.component(
-      document.querySelector('#entry-socket'),
+   component(
+      $('#entry-socket'),
       template(zeron.getState())
     );
 }
@@ -58,12 +59,14 @@ Within `index.ts` now we just need to call our home component...
 
 // index.ts
 
-import { zeron } from 'zeron';
+...
 import { homeComponent } from './components/home/home.component';
 
-zeron.store().maxLength(2);
+debug().on();
 
-zeron.state().set({
+store().maxLength(2);
+
+state().set({
   greeting: 'hello world'
 });
 
@@ -96,14 +99,14 @@ To call the child component, import it into the home component and call it after
 
 // home.component.ts
 
-import { zeron } from 'zeron';
+...
 import template from './template';
 import { childComponent } from './child/child.component';
 
 export function homeComponent() {
-  zeron.component(
-    document.querySelector('#entry-socket'),
-    template(zeron.getState())
+  component(
+    $('#entry-socket'),
+    template(getState())
   );
 
   childComponent();
@@ -122,14 +125,14 @@ The outer function is just a wrapper that returns the inner function, however it
 
 // home.component.ts
 
-import { zeron } from 'zeron';
+...
 import template from './template';
 import { childComponent } from './child/child.component';
 
 export function homeComponent() {
     return homeComponentInner(
-        zeron.component,
-        zeron.getState,
+        component,
+        getState,
         template,
         childComponent
     );
@@ -142,7 +145,7 @@ export function homeComponentInner(
     childComponent
 ) {
   component(
-    document.querySelector('#entry-socket'),
+    $('#entry-socket'),
     template(getState())
   );
 
