@@ -9,5 +9,6 @@
 - [Tut 3 Text Inputs](https://github.com/attack-monkey/zeron/wiki/Tutorial-3:-Text-Inputs)
 - [Managing DOM ids](https://github.com/attack-monkey/zeron/wiki/Managing-DOM-Ids)
 - [Getting Functional](https://github.com/attack-monkey/zeron/wiki/Getting-Functional)
+- [Async Data Flow](https://github.com/attack-monkey/zeron/wiki/Async-Data-Flow)
 - Articles
   - [Immutable State Stores](https://github.com/attack-monkey/zeron/wiki/Article:-Immutable-State-Stores)
