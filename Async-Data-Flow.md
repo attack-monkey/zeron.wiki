@@ -1,6 +1,6 @@
 In [Getting Functional](https://github.com/attack-monkey/zeron/wiki/Getting-Functional) we saw how to start moving data asynchronously using Rxjs. Rxjs is great for this type of data flow. In 'Getting Functional' we used a pretty straight-forward flow where data was piped from one function to the next. While the data flow was asynchronous, there wasn't much complexity.
 
-Zeron also uses another async data flow concept called and **engine**. Engines, once started produce values indefinitely until they are turned off (or go into an inactive state).
+Zeron also uses another async data flow concept called an **engine**. Engines, once started produce values indefinitely until they are turned off (or go into an inactive state).
 
 We are going to make an _Engine_ that emits numbers at intervals until a stop button is pressed...
 
