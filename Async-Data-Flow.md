@@ -4,7 +4,7 @@ Zeron also uses another async data flow concept called an **engine**. Engines, o
 
 We are going to make an _Engine_ that emits numbers at intervals until a stop button is pressed...
 
-To begin, we'll create a simple 'click' function that simply checks if the engine is running. If it's not, then it will start.
+To begin, we'll create a simple 'click' function that checks if the engine is running. If it's not, then it will start.
 
 ```javascript
 
