@@ -58,6 +58,8 @@ function startNumberEmitter() {
   });
 }
 
+```
+
 So... every 2 seconds (until `hasNotBeenShutDown` == true) an incremental number is set in state/numberEmitter/value, and someComponent is updated with this value. Using `takeWhile` automatically shuts down the otherwise infinite Observable, when a certain condition is met. Let's look at this condition...
 
 ```javascript
