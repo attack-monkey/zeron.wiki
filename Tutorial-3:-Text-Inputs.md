@@ -98,8 +98,8 @@ export function homeComponentInner(z) {
     z.component(document.querySelector('#main-router-socket'), template());
     fromEvent(document.querySelector('#name-input'), 'keyup')
         .subscribe(() => {
-            const value = zeron.getInput('#name-input');
-            nameOutput(value ? value : zeron.getState().name);
+            const value = z.getInput('#name-input');
+            nameOutput(value ? value : z.getState().name);
         });
     nameOutput(z.getState().name);
 }
