@@ -58,6 +58,9 @@ export function myComponentInner(z) {
 
 ```
 
+## Logging
 
+It's a good idea to put some debug logging on the routers, so they're easy to locate when debug mode is on.
 
+It's best to put logging on both the components with the run-shields (since these are the actual components that load into the socket) as well as the parent _router_ component that calls them.
  
