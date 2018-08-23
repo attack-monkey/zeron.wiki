@@ -85,4 +85,4 @@ If you are used to using Angular, you'll be well aware of having multiple subscr
 
 Engines on the other hand, are self subscribing and self-destroying. They keep running until they no longer need to run. Upon each new value, the engine explicitly calls any components that need to know about the new value. Since Components are functions, they run and the view updates accordingly.
 
-This is a far more functional approach and means that Observables never need to have multiple subscriptions, and the complexity of unsubscribes. 
+This is a far more functional approach and means that Observables never need to have multiple subscriptions, nor the complexity of unsubscribes. 
