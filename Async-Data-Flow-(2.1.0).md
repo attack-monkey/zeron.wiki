@@ -8,7 +8,7 @@ To begin, we'll create a simple 'click' function that uses Zeron's `engine` func
 
 `engine()` returns two new functions - `start` and `stop`.
 
-`engine().start(substate, engineFunction)` will check if the engine is already running. If it is running, then all good - nothing to do. If it isn't running, then it will start. the `engineFunction` passed into it. Note the `substate` passed in. `engine()` will use this `substate` to record the following meta-data:
+`engine().start(substate, engineFunction)` will check if the engine is already running. If it is running, then all good - nothing to do. If it isn't running, then it will start the `engineFunction` passed into it. Note the `substate` passed in. `engine()` will use this `substate` to record the following meta-data:
 
 `active: boolean` is used to determine whether the engine is running or not.
 `nextAction: 'stop' | undefined ` is used to trigger the engine to turn off.
