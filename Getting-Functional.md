@@ -31,7 +31,7 @@ export function onKeyUpOfNameInputSetTempName() {
 
 Now in the `.component.ts` file we can just import and call `onKeyUpOfNameInputSetTempName()`
 
-Rxjs and functional libraries such as Ramda have many pre-built functions for making it easy to _compose_ new functions. For example, below we use the Rxjs `pipe` function to combine `debounceTime` with the existing `map` function. `debounceTime` means that an event doesn't get passed to the next function, until the user stops key pressing for 1 second. Then the last event is `pipe`d to the `map` function.
+Rxjs and functional libraries such as Ramda have many pre-built functions for making it easy to _compose_ new functions. For example, below we use the Rxjs `pipe` function to combine `debounceTime` with the existing `map` function. `debounceTime` means that an event doesn't get passed to the next function, until the user stops key pressing for 1 second. Then the last event is `pipe`d to the `map` function which replaces the event with the value from the input field `#name-input`. Now the subscription gets the value passed to it instead of the event.
 
 ```javascript
 
