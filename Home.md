@@ -82,3 +82,5 @@ Create an index.html
 
 
 ### Check out the [Docs](https://github.com/attack-monkey/zeron/wiki/Docs)
+
+### Check out the [Seed Project](https://github.com/attack-monkey/zeron-seed)
