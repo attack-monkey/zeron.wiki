@@ -217,4 +217,8 @@ The passed in stringified-object that the template receives contains `type` whic
 
 Finally we add `.fade-in` class to the components that we want to use the fade in animation. When the new route loads, this class triggers a fade-in animation. Then when the `<zeron-t-a>` element is clicked, the fade-in is removed and replaced with fade-out. :boom:
 
+## Seed project
+
+If you clone the [Zeron Seed Project](https://github.com/attack-monkey/zeron-seed) and check-out fork/zeron-transitions, you will see an example of animated transitions in action.
+
 
