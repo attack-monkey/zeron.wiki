@@ -215,6 +215,6 @@ We added `pushStateTransitions` functionality to our home-component, so that our
 
 The passed in stringified-object that the template receives contains `type` which corresponds to the transition name that we set in the `loadTransitions` function ... `transitions().set('fade', fadeTransition);` which in turn is bound to the `fadeTransition` function. So now clicking on `<zeron-t-a>` invokes `fadeTransition` and passes in the path (that it gets from `href="..."`) and data that it gets from data-transition=${transition}. This gives `fadeTransition` everything that it needs to create the transition.
 
-Finally we add `.fade-in` class to the components that we want to use the fade in animation. When the new route loads, this class triggers a fade-in animation. Then when the `<zeron-t-a>` element is clicked, the fade-in is rempved and replaced with fade-out.
+Finally we add `.fade-in` class to the components that we want to use the fade in animation. When the new route loads, this class triggers a fade-in animation. Then when the `<zeron-t-a>` element is clicked, the fade-in is removed and replaced with fade-out. :boom:
 
 
