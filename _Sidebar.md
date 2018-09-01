@@ -6,6 +6,7 @@
   - [Creating Components](https://github.com/attack-monkey/zeron/wiki/Creating-Components)
   - [Changing State](https://github.com/attack-monkey/zeron/wiki/Changing-State)
 - [Routing](https://github.com/attack-monkey/zeron/wiki/Routing)
+- [Animated Transitions](https://github.com/attack-monkey/zeron/wiki/Animated-transitions)
 - [Text Inputs](https://github.com/attack-monkey/zeron/wiki/Text-Inputs)
 - [Managing DOM ids](https://github.com/attack-monkey/zeron/wiki/Managing-DOM-Ids)
 - [Getting Functional](https://github.com/attack-monkey/zeron/wiki/Getting-Functional)
