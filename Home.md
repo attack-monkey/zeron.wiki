@@ -1,4 +1,4 @@
-Welcome to Zeron, a lightweight functional / reactive frontend framework
+Welcome to Zeron, a lightweight functional / reactive application framework for typescript
 
 - Zeron encourages functional programming over oo to reduce state related complexity
 - State is only stored in one place
