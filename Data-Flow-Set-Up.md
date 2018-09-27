@@ -4,9 +4,7 @@ Zeron stores state in one place; _the Store_
 
 Store is an array of state history with `store().get(0)` being the current state, `store().get(1)` the previous state and so on. So when a new state is created it is `unshift`ed to the front of the stack.
 
-Depending on the type of application that you're building, you may want to keep all previous states - or keep it limited to a certain number. If you are wanting to keep an infinite state history, consider using something like immutable.js to better manage the immutable data structure.
-
-As a general safe rule, limiting it to 2 is good so we can compare new and previous state - something that is useful when determining whether or not to reload a component.
+`store().maxLength()` is used to limit the number of states that the Store holds. In production it's a good idea to limit the stack to only one or two, but when debugging in dev - you may want to increase the stack to track more changes.
 
 ## Limit state history
 
