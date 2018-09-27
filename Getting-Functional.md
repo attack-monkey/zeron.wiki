@@ -170,13 +170,13 @@ eg. the following creates a Counter class that can be used to create counter ins
 ```javascript
 
 class Counter {
-	constructor() {
-    	this.count = 0;
-    }
-  	next() {
-    	this.count = this.count + 1;
-      	console.log(this.count);
-    }
+  constructor() {
+    this.count = 0;
+  }
+  next() {
+    this.count = this.count + 1;
+    console.log(this.count);
+  }
 }
 
 const myCounter = new Counter();
@@ -190,7 +190,7 @@ myCounter.next(); // 3
 anotherCounter.next(); // 1
 ```
 If the state within the instance is ONLY applicable to the inner workings of that instance - then all good.
-However - the above can be achieved by storing the counters in the Store and immutably updating them with a stateless function.
+However - the above could also be achieved by storing the counters in the Store and immutably updating them with a stateless function.
 
 ```javascript
 
@@ -201,15 +201,15 @@ state().set({
 
 
 state().set(
-	iu(
-    	getState(),
-      	'counters',
-      {
-      	counter1: increment(getState('counters/counter1')),
-        counter2: increment(getState('counters/counter2')
-      }
-    )
+  iu(
+    getState(),
+    'counters',
+    {
+      counter1: inc(inc(inc(getState('counters/counter1')))), // 3
+      counter2: inc(getState('counters/counter2') // 1
+    }
+  )
 );
 
-function increment(valueIn) { valueIn + 1 };
+function inc(valueIn) { valueIn + 1 };
 ```
