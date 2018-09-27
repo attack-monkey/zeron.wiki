@@ -48,22 +48,6 @@ import { getParams } from 'zeron/functions/get-params.function';
 
 
 export function homeComponent() {
-    return homeComponentInner(
-        component,
-        getState,
-        state,
-        template,
-        childComponent
-    );
-}
-
-export function homeComponentInner(
-    component,
-    getState,
-    state,
-    template,
-    childComponent
-) {
   component(
     $('#entry-socket'),
     template(getState())
@@ -101,22 +85,6 @@ import { getParams } from 'zeron/functions/get-params.function';
 
 
 export function homeComponent() {
-    return homeComponentInner(
-        component,
-        getState,
-        state,
-        template,
-        childComponent
-    );
-}
-
-export function homeComponentInner(
-    component,
-    getState,
-    state,
-    template,
-    childComponent
-) {
   component(
     $('#entry-socket'),
     template(getState())
@@ -166,6 +134,5 @@ And now we're all done.
 
 - We set up our project and initial state.
 - We created a `homeComponent` that calls a `childComponent`.
-- We made sure that our Components were mockable.
 - We bound a DOM event to a function that updated state.
 - We Re-ran the Component to update the view.
