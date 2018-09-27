@@ -38,13 +38,10 @@ We can now use fromEvent to capture the 'click' event from the button and do som
 
 // home.component.ts
 
+import { component, getState, state, $, getParams } from 'zeron';
 import template from './template';
 import { childComponent } from './child/child.component';
 import { fromEvent } from "rxjs/internal/observable/fromEvent";
-import { component } from 'zeron/functions/component.function';
-import { getState, state } from 'zeron/functions/store.function';
-import { $ } from 'zeron/functions/$.function';
-import { getParams } from 'zeron/functions/get-params.function';
 
 
 export function homeComponent() {
@@ -54,7 +51,7 @@ export function homeComponent() {
   );
   fromEvent($('#push-me'), 'click')
     .subscribe(() => {
-      state().set({ greeting: getParams($('#push-me'))[0] });
+      updateState('greeting', getParams($('#push-me'))[0]);
     });
 
   childComponent();
@@ -75,14 +72,10 @@ However, in this case we do want to change the view of the component we're in. T
 
 // home.component.ts
 
+import { component, getState, state, $, getParams } from 'zeron';
 import template from './template';
 import { childComponent } from './child/child.component';
 import { fromEvent } from "rxjs/internal/observable/fromEvent";
-import { component } from 'zeron/functions/component.function';
-import { getState, state } from 'zeron/functions/store.function';
-import { $ } from 'zeron/functions/$.function';
-import { getParams } from 'zeron/functions/get-params.function';
-
 
 export function homeComponent() {
   component(
@@ -91,7 +84,7 @@ export function homeComponent() {
   );
   fromEvent($('#push-me'), 'click')
     .subscribe(() => {
-      state().set({ greeting: getParams($('#push-me'))[0] });
+      updateState('greeting', getParams($('#push-me'))[0]);
       homeComponent();
     });
 
@@ -99,57 +92,6 @@ export function homeComponent() {
 }
 
 ```
-
-Now everything is working, however setting the entire state is going to get pretty hard to manage. It's easy when we're just setting `{ greeting: getParams($('#push-me')) }` but what happens when there are other values in state that we want to leave alone?
-
-## Immutable Update
-
-Zeron provides a nifty Immutable Update function that takes a state object, where in the object to update, and finally the value to update it to.
-
-Now we can change ...
-
-```javascript
-
-...
-state().set({ greeting: getParams($('#push-me'))[0] });
-...
-
-```
-
-*To...*
-
-```javascript
-
-...
-state().set(
-  iu(
-    getState(), 'greeting', getParams($('#push-me'))[0]
-  )
-);
-...
-
-```
-
-Immutable Update (`iu`) takes three params:
-- The starting object
-- The node within the object to update
-- The data to update the node with
-
-It returns a new object.
-
-So in the above, our starting object is `getState()`. We want to update the `greeting` node with `getParams($('#push-me'))[0]`. We then wrap this in `state().set()` to update the state.
-
-If we needed to update a deeper node we can just write something like: 
-
-```
-
-iu(
-  someObject, 'deep/node/to/update', updateValue
-)
-
-```
-
-If deep/node/to/update doesn't exist `iu` creates it 😄
 
 And now we're all done.
 
