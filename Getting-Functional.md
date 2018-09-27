@@ -161,7 +161,7 @@ myNextId = idGen(); // 1
 
 ```
 
-### Classes, Factories
+### Classes & Factories
 
 There are times where you may need to use classes or factories, however - check that you're ONLY storing meta-state and not state that should belong to Zeron's Store.
 
@@ -190,3 +190,26 @@ myCounter.next(); // 3
 anotherCounter.next(); // 1
 ```
 If the state within the instance is ONLY applicable to the inner workings of that instance - then all good.
+However - the above can be achieved by storing the counters in the Store and immutably updating them with a stateless function.
+
+```javascript
+
+state().set({
+  counter1: 0,
+  counter2: 0
+});
+
+
+state().set(
+	iu(
+    	getState(),
+      	'counters',
+      {
+      	counter1: increment(getState('counters/counter1')),
+        counter2: increment(getState('counters/counter2')
+      }
+    )
+);
+
+function increment(valueIn) { valueIn + 1 };
+```
