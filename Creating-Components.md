@@ -114,46 +114,6 @@ export function homeComponent() {
 
 ```
 
-## Dependency Injection
-
-Now our components are up and running, however if we went to test them, we'd have a bit of a problem. Since our components are not pure functions - they're difficult to mock out and therefore unpredictable and really un-testable. In Object Oriented frameworks like Angular, we'd use dependency injection, which would allow us to mock our inputs. Well it's no different here.
-
-Since modules are so handy it makes sense to use them, but by doing so we add external dependencies and destroy any chance of writing pure (or at least predictable) functions. That's ok though, we're going to use a functional DI pattern to solve this problem. Below we've re-written the home component to have an outer and inner function.
-The outer function is just a wrapper that returns the inner function, however it explicitly injects any dependencies. Now we can test our inner function by mocking any unpredictable dependencies such as `getState` and `childComponent`...
-
-```javascript
-
-// home.component.ts
-
-...
-
-export function homeComponent() {
-    return homeComponentInner(
-        component,
-        getState,
-        template,
-        childComponent
-    );
-}
-
-export function homeComponentInner(
-    component,
-    getState,
-    template,
-    childComponent
-) {
-  component(
-    $('#entry-socket'),
-    template(getState())
-  );
-
-  childComponent();
-}
-
-```
-
-And of course - we do the same with childComponent.
-
 Now that we've set up our basic data structure, and added some components - we should learn how to change the state of our application.
 
 [Changing State](https://github.com/attack-monkey/zeron/wiki/Changing-State)
