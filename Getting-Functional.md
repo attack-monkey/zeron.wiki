@@ -212,4 +212,31 @@ state().set(
 );
 
 function inc(valueIn) { valueIn + 1 };
+
+```
+
+> Note - Ramda provides inc (increment) and pipe functions to make such an operation simpler.
+> We can also use temporary constants to make the operation easier to read.
+
+```javascript
+
+state().set({
+  counter1: 0,
+  counter2: 0
+});
+
+const counter1 = getState('counters/counter1');
+const counter2 = getState('counters/counter2');
+
+const workingState = iu(
+  getState(),
+  'counters',
+  {
+    counter1: pipe(inc, inc, inc)(counter1), // 3
+    counter2: inc(counter2) // 1
+  }
+);
+
+state().set(workingState);
+
 ```
