@@ -71,13 +71,13 @@ function add(a, b) {
 
 ```
 
-Which allows us to use Zeron's Store to hold and manage state, while keeping functions stateless...
+Which allows us to use Zeron's Store to hold and manage state, while keeping application functions stateless...
 
 ```javascript
 
 // Set initial state
 
-state().set({
+setState({
   a: 1,
   b: 3
 });
@@ -85,49 +85,19 @@ state().set({
 // Pass a and b from our current state into the stateless `add` function
 const aPlusB = add(getState('a'), getState('b'));
 
-// Now immutably generate a new working state saving aPlusB into c
-const workingState = iu(
-  getState(),
-  'c',
-  aPlusB
-);
-
 // and save as the new current state
-state().set(workingState);
+updateState('c', aPlusB);
 
 // Our new current state is { a: 1, b: 3, c: 4}
 console.log(getState());
 
-// This function is stateless - It only relies on the state that is passed into it.
-// It doesn't reference any outside state.
-// It doesn't store state.
-
 function add(a, b) {
   return a + b;
 }
 
 ```
 
-or ...
-
-```javascript
-
-state().set({
-  a: 1,
-  b: 3
-});
-
-state().set(
-  iu(getState(), 'c', add(getState('a'), getState('b')));
-);
-
-console.log(getState());
-
-function add(a, b) {
-  return a + b;
-}
-
-```
+The `add` function is stateless. We get values from the state object using `getState()`. We update state with `updateState()`.
 
 ### Storing state outside of Store
 
@@ -175,7 +145,6 @@ class Counter {
   }
   next() {
     this.count = this.count + 1;
-    console.log(this.count);
   }
 }
 
@@ -190,27 +159,56 @@ myCounter.next(); // 3
 anotherCounter.next(); // 1
 ```
 If the state within the instance is ONLY applicable to the inner workings of that instance - then all good.
-However - the above could also be achieved by storing the counters in the Store and immutably updating them with a stateless function.
+
+**However** - the above could also be achieved by storing the counters in the Store and immutably updating them.
 
 ```javascript
 
-state().set({
+updateState('counters', {
   counter1: 0,
   counter2: 0
 });
 
+updateState('counters/counter1', inc(getState('counters/counter1'))); // 1
+updateState('counters/counter1', inc(getState('counters/counter1'))); // 2
+updateState('counters/counter1', inc(getState('counters/counter1'))); // 3
 
-state().set(
-  iu(
-    getState(),
-    'counters',
-    {
-      counter1: inc(inc(inc(getState('counters/counter1')))), // 3
-      counter2: inc(getState('counters/counter2') // 1
-    }
-  )
-);
+updateState('counters/counter2', inc(getState('counters/counter2'))); // 1
 
-function inc(valueIn) { valueIn + 1 };
+function inc(v) { v + 1 };
 
 ```
+
+While this may look a little more complex - it is immutable and keeps state in a single place.
+
+The three update statements for counter1 could also be condensed and only update state once...
+
+```javascript
+
+... 
+
+updateState(
+  'counters/counter1', 
+  inc(inc(inc(getState('counters/counter1'))))
+); // 3
+
+...
+
+```
+
+We could also use Ramda (functional library) and write that as ...
+
+```javascript
+
+... 
+
+updateState(
+  'counters/counter1', 
+  pipe(inc, inc, inc)(getState('counters/counter1'))
+); // 3
+
+...
+
+```
+
+
