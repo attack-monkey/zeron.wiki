@@ -108,12 +108,6 @@ export function homeComponentInner(z) {
 
 ... And now everything should be working.
 
-To save the name to state, we would do something like:
-
-- Create a save button
-- On button click - dispatch a SET_NAME action
-- This would return the new working state with the new name
-- Use `state().set(workingState)` to update the current state
 
 ## getInput
 
