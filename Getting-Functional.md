@@ -1,4 +1,4 @@
-### Reactive and Functional Libraries
+## Reactive and Functional Libraries
 
 While Zeron encourages functional javascript over object oriented, it is not in itself a functional / reactive library. Look at using a library such as Rxjs for Reactive Programming (especially for managing events) and a library such as Ramda for Functional Programming (especially for managing data transformation)
 
