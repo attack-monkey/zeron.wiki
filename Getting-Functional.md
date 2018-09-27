@@ -107,3 +107,86 @@ function add(a, b) {
 }
 
 ```
+
+or ...
+
+```javascript
+
+state().set({
+  a: 1,
+  b: 3
+});
+
+state().set(
+  iu(getState(), 'c', add(getState('a'), getState('b')));
+);
+
+console.log(getState());
+
+function add(a, b) {
+  return a + b;
+}
+
+```
+
+### Storing state outside of Store
+
+It's ok to store state temporarily in constants within a function - especially if it makes readability easier.
+As soon as the function completes - then the memory is released.
+
+It's ok to store meta-state within a closure (as long as it IS meta-data).
+
+eg.
+
+```javascript
+
+// This module manages it's own meta-state - latestId
+// Nothing outside of this module needs to interact with it directly.
+
+let latestId = 0;
+
+export function idGen() {
+	latestId++;
+  	return latestId -1;
+}
+
+```
+
+and now we can use the above as an incremental id generator...
+
+```javascript
+
+myId = idGen(); // 0
+myNextId = idGen(); // 1
+
+```
+
+### Classes, Factories
+
+There are times where you may need to use classes or factories, however - check that you're ONLY storing meta-state and not state that should belong to Zeron's Store.
+
+eg. the following creates a Counter class that can be used to create counter instances. Each instance manages it's own state. 
+
+```javascript
+
+class Counter {
+	constructor() {
+    	this.count = 0;
+    }
+  	next() {
+    	this.count = this.count + 1;
+      	console.log(this.count);
+    }
+}
+
+const myCounter = new Counter();
+const anotherCounter = new Counter();
+
+
+myCounter.next(); // 1
+myCounter.next(); // 2
+myCounter.next(); // 3
+
+anotherCounter.next(); // 1
+```
+If the state within the instance is ONLY applicable to the inner workings of that instance - then all good.
