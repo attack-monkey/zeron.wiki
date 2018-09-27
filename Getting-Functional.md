@@ -99,6 +99,28 @@ function add(a, b) {
 
 The `add` function is stateless. We get values from the state object using `getState()`. We update state with `updateState()`.
 
+Any object can also be immutably updated using the `iu` function.
+
+```javascript
+
+const obj = {
+  hello: 'world'
+};
+
+const newObj = iu(obj, 'hello', 'bob');
+
+```
+
+`newObj` is now
+
+```
+
+{
+  hello: 'bob'
+}
+
+```
+
 ### Storing state outside of Store
 
 It's ok to store state temporarily in constants within a function - especially if it makes readability easier.
@@ -179,7 +201,7 @@ function inc(v) { v + 1 };
 
 ```
 
-While this may look a little more complex - it is immutable and keeps state in a single place.
+This is immutable, keeps state in a single place, and separates state from function.
 
 The three update statements for counter1 could also be condensed and only update state once...
 
