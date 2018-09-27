@@ -47,7 +47,7 @@ e.g. If we had an object of
 
 ```
 
-using `getState('my/deeply/nested/object')` returns `'value'` or `getState('my/deeply/nested') returns `{ object: 'value'}`.
+using `getState('my/deeply/nested/object')` returns `'value'` and `getState('my/deeply/nested')` returns `{ object: 'value'}`.
 
 `state().set()` and `setState()` takes an entire object and sets that as the new current state. It does this immutably by pushing the pre-existing current state from Store (0) to Store (1) and making the new object the new Store (0).
 
