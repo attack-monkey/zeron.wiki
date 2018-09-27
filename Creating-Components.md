@@ -24,9 +24,7 @@ Based on the above structure we can create a home component folder with componen
 
 // home.component.ts
 
-import { component } from "zeron/functions/component.function";
-import { $ } from "zeron/functions/$.function";
-import { getState } from "zeron/functions/get-state.function";
+import { component, $, getState } from "zeron";
 import template from './template';
 
 export function homeComponent() {
@@ -67,7 +65,7 @@ debug().on();
 
 store().maxLength(2);
 
-state().set({
+setState({
   greeting: 'hello world'
 });
 
