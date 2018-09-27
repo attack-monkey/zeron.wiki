@@ -130,6 +130,27 @@ state().set(
 
 ```
 
+Immutable Update (`iu`) takes three params:
+- The starting object
+- The node within the object to update
+- The data to update the node with
+
+It returns a new object.
+
+So in the above, our starting object is `getState()`. We want to update the `greeting` node with `getParams($('#push-me'))[0]`. We then wrap this in `state().set()` to update the state.
+
+If we needed to update a deeper node we can just write something like: 
+
+```
+
+iu(
+  someObject, 'deep/node/to/update', updateValue
+)
+
+```
+
+If deep/node/to/update doesn't exist `iu` creates it :)
+
 And now we're all done.
 
 - We set up our project and initial state.
