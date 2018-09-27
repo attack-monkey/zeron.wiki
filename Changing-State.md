@@ -149,7 +149,7 @@ iu(
 
 ```
 
-If deep/node/to/update doesn't exist `iu` creates it :)
+If deep/node/to/update doesn't exist `iu` creates it 😄
 
 And now we're all done.
 
