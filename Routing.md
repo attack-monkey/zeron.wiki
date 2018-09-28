@@ -5,14 +5,10 @@ To make the `zeron-a` tags work we also need to apply push-state routes to a com
 
 ```javascript
 
-import { component, pushStateRoutes, $} from 'zeron';
+import { component, pushStateRoutes, $ } from 'zeron';
 import { template } from './template';
 
 export function myComponent() {
-  myComponentInner(zeron);
-}
-
-export function myComponentInner() {
   component($('#my-socket'), template());
   pushStateRoutes('my-component'); // This will apply pushStateRoutes to <div id="my-component"></div>
 }
