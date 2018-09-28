@@ -5,16 +5,16 @@ To make the `zeron-a` tags work we also need to apply push-state routes to a com
 
 ```javascript
 
-import { zeron } from 'zeron';
+import { component, pushStateRoutes, $} from 'zeron';
 import { template } from './template';
 
 export function myComponent() {
   myComponentInner(zeron);
 }
 
-export function myComponentInner(z) {
-  z.component(document.querySelector('#my-socket'), template());
-  z.pushStateRoutes('my-component'); // This will apply pushStateRoutes to <div id="my-component"></div>
+export function myComponentInner() {
+  component($('#my-socket'), template());
+  pushStateRoutes('my-component'); // This will apply pushStateRoutes to <div id="my-component"></div>
 }
 
 ```
@@ -25,7 +25,7 @@ In `index.ts` where we'd otherwise call our first component, we just need to wra
 
 ```javascript
 
-zeron.onRouteChange(viewPortComponent);
+onRouteChange(viewPortComponent);
 
 ``` 
 
@@ -41,18 +41,14 @@ A Run-shield is basically just a fancy name for an `if` statement that only lets
 
 ```javascript
 
-import { zeron } from 'zeron';
+import { urlSegments, component, $ } from 'zeron';
 import { template } from './template';
 
 export function myComponent() {
-  myComponentInner(zeron);
-}
-
-export function myComponentInner(z) {
   // This component will only run when route is /myRoute
-  if (z.urlSegments()[1] === 'myRoute' && !z.urlSegments[2]) {
+  if (urlSegments()[1] === 'myRoute' && !urlSegments[2]) {
     // This component will be loaded into the main router socket
-    z.component(document.querySelector('#main-router-socket'), template());
+    component($('#main-router-socket'), template());
   }
 }
 
