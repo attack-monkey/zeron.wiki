@@ -5,7 +5,7 @@
   - [Data Flow Set Up](https://github.com/attack-monkey/zeron/wiki/Data-Flow-Set-Up)
   - [Creating Components](https://github.com/attack-monkey/zeron/wiki/Creating-Components)
   - [Changing State](https://github.com/attack-monkey/zeron/wiki/Changing-State)
-- [Store and State API](https://github.com/attack-monkey/zeron/wiki/store-state-api)
+- [Store and State API](https://github.com/attack-monkey/zeron/wiki/Store-and-state-api)
 - [Routing](https://github.com/attack-monkey/zeron/wiki/Routing)
 - [Animated Transitions](https://github.com/attack-monkey/zeron/wiki/Animated-transitions)
 - [Text Inputs](https://github.com/attack-monkey/zeron/wiki/Text-Inputs)
