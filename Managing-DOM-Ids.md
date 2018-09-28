@@ -8,27 +8,27 @@ Here's an example...
 
 ```javascript
 
-import { zeron } from "zeron";
+import { genId } from "zeron";
 
 export const domMap = {
     index: {
         entrySocket: {
-            id: 'socket-' + zeron.genId() ,
+            id: 'socket-' + genId() ,
             viewPortComponent: {
-                id: 'component-' + zeron.genId(),
+                id: 'component-' + genId(),
                 navBarSocket: {
-                    id: 'socket-' + zeron.genId(),
-                    nvaBarComponent: { id: 'component-' + zeron.genId() }
+                    id: 'socket-' + genId(),
+                    nvaBarComponent: { id: 'component-' + genId() }
                 },
                 mainRouterSocket: {
-                    id: 'socket-' + zeron.genId(),
+                    id: 'socket-' + genId(),
                     homeComponent: {
-                        id: 'component-' + zeron.genId(),
-                        nameInput: { id: 'input-' + zeron.genId() },
-                        nameOutputSocket: { id: 'socket-' + zeron.genId() },
-                        saveNameButton: { id: 'button-' + zeron.genId() }
+                        id: 'component-' + genId(),
+                        nameInput: { id: 'input-' + genId() },
+                        nameOutputSocket: { id: 'socket-' + genId() },
+                        saveNameButton: { id: 'button-' + genId() }
                     },
-                    thingsListComponent: { id: zeron.genId() }
+                    thingsListComponent: { id: genId() }
                 }
             }
         }
@@ -47,7 +47,7 @@ Now within a component, we can get the relevant section of the DOM map and use i
 
 ...
 const localDomMap = domMap.index.entrySocket.viewPortComponent.mainRouterSocket.homeComponent;
-z.component(document.querySelector('#main-router-socket'), template(localDomMap));
+zcomponent($('#main-router-socket'), template(localDomMap));
 ...
 
 ```
