@@ -7,7 +7,6 @@
 - [Store and State API](https://github.com/attack-monkey/zeron/wiki/Store-and-state-api)
 - [Routing](https://github.com/attack-monkey/zeron/wiki/Routing)
 - [Animated Transitions](https://github.com/attack-monkey/zeron/wiki/Animated-transitions)
-- [Text Inputs](https://github.com/attack-monkey/zeron/wiki/Text-Inputs)
 - [Managing DOM ids](https://github.com/attack-monkey/zeron/wiki/Managing-DOM-Ids)
 - [Getting Functional](https://github.com/attack-monkey/zeron/wiki/Getting-Functional)
 - [Async Data Flow](https://github.com/attack-monkey/zeron/wiki/Async-Data-Flow-(2.1.0))
