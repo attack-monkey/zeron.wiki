@@ -10,6 +10,6 @@
 - [Animated Transitions](https://github.com/attack-monkey/zeron/wiki/Animated-transitions)
 - [Managing DOM ids](https://github.com/attack-monkey/zeron/wiki/Managing-DOM-Ids)
 - [Getting Functional](https://github.com/attack-monkey/zeron/wiki/Getting-Functional)
-- [Async Data Flow](https://github.com/attack-monkey/zeron/wiki/Async-Data-Flow-(2.1.0))
+- [Recurring Value Emitters](https://github.com/attack-monkey/zeron/wiki/Recurring-Value-Emitters)
 - Articles
   - [Immutable State Stores](https://github.com/attack-monkey/zeron/wiki/Article:-Immutable-State-Stores)
