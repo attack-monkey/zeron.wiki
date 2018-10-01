@@ -6,7 +6,7 @@ Recurring Value Emitters are observables that continue to emit values until they
 
 If you are used to using Angular, you'll be well aware of needing to have multiple subscriptions to Observables, and then having to always unsubscribe onDestroy of a given component. Otherwise, the subscription will continue to fire and cause memory leaks. This is due to the object-oriented nature of Angular Components and Services.
 
-Zeron on the other hand is functional and push-oriented. Instead of many components needing to subscribe to an observable, we can write observables that are self subscribing and self-destroying. They keep running until they no longer need to run. Upon each new value, the engine explicitly calls any components that need to know about the new value. Since Components are functions, they run and the view updates accordingly.
+Zeron on the other hand is functional and push-oriented. Instead of many components needing to subscribe to an observable, we can write observables that are self subscribing and self-destroying. They keep running until they no longer need to run. Upon each new value, they explicitly call any components that need to know about the new value. Since Components are functions, they run and the view updates accordingly.
 
 ## Rxjs example
 
