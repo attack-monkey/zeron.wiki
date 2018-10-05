@@ -47,7 +47,7 @@ Now within a component, we can get the relevant section of the DOM map and use i
 
 ...
 const localDomMap = domMap.index.entrySocket.viewPortComponent.mainRouterSocket.homeComponent;
-zcomponent($('#main-router-socket'), template(localDomMap));
+component($('#main-router-socket'), template(localDomMap));
 ...
 
 ```
@@ -70,3 +70,8 @@ export function template(localDomMap) {
 ```
 
 Using this method we can dynamically create the DOM ids once, and store it to a constant, which is then able to be used throughout the application.
+
+This approach can be made simpler by
+- Deconstructing the map into smaller more manageable pieces and then connecting into one master-map.
+- Passing the relevant part of the localDomMap throughout the app.
+  - Eg. In the first component, the whole map is passed in. Then `localDomMap[nextPart]` is passed down and so on.
