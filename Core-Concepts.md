@@ -33,7 +33,7 @@ Eg.
 ```javascript
 
 // $('#some-div') is just a jQuery-like shorthand for document.querySelector('#some-div');
-// The component function is equivalent to document socket.innerHTML = myTemplate - with some extra checks in place.
+// The component function is equivalent to socket.innerHTML = myTemplate - with some extra checks in place.
 
 component($('#some-div'), myTemplate);
 
