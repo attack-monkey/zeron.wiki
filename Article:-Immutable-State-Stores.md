@@ -148,7 +148,7 @@ const a1 = iu(a, 'deep/nested', 'monkey');
 
 `iu` takes the starting object, the node to update, and the value to update the node to.
 
-In Zeron we can directly access the current state with `getState()` and unshift a new state onto the Store with `state().set()`.
+In Zeron we can directly access the current state with `getState()` and unshift a new state onto the Store with `setState()`. `updateState()` allows a node to be passed in as well as a value and immutably updates the state at the given node (basically a combination of `setState` and `iu`).
 
 Zeron also has a debug mode that is turned on with `debug().on()`. Zeron's Debugger `console.logs` any state changes when set to on.
 
@@ -158,15 +158,10 @@ Put all this together and it makes it extremely easy to monitor state changes.
 
 debug().on();
 
-state().set({x: 3, y: 5});
+setState({x: 3, y: 5});
 
-state().set(
-  iu(getState(), 'x', getState().x + 1)
-);
-
-state().set(
-  iu(getState(), 'y', getState().y + getState().x)
-)
+updateState('x', getState().x + 1));
+updateState('y', getState().y + getState().x))
 
 /*
 console.log...
@@ -194,7 +189,7 @@ By also debug-logging on the functions that cause the state change - we can make
 
 debug().on();
 
-state().set({x: 3, y: 5});
+setState({x: 3, y: 5});
 
 // on button click
 on($('#button'), 'click', () => {
@@ -203,14 +198,10 @@ on($('#button'), 'click', () => {
   debug().log('Button click in myComponent...');
   
   // Update the state-stack and log
-  state().set(
-    iu(getState(), 'x', getState().x + 1)
-  );
+  updateState('x', getState().x + 1));
 
   // Update the state-stack again and log
-  state().set(
-    iu(getState(), 'y', getState().y + getState().x)
-  );
+  updateState('y', getState().y + getState().x));
 });
 
 /*
