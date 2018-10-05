@@ -41,7 +41,7 @@ component($('#some-div'), myTemplate);
 
 It's also easy to see how a component could be made re-usable by allowing the caller to pass in a socket as an argument.
 
-Then any special behaviour is placed on the component after the render. In 2018 - the optimal choice for event handling is Rxjs, a Reactive Framework - but really it's up to you.
+Then any special behaviour is placed on the component after the render. In 2018 - the optimal choice for event handling is something like Rxjs- but really it's up to you.
 
 The component render and behaviour binding all takes place in a component-module - in it's own directory. This keeps everything nice and self contained, and makes more complex components easy to compose.
 
