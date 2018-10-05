@@ -76,7 +76,7 @@ function component2() {
 
 ```
 
-We could at this stage pass state into the top level called and reference it throughout our app in a *stateless* way.
+We could at this stage pass state into the top level call and reference it throughout our app in a *stateless* way.
 
 ```javascript
 
