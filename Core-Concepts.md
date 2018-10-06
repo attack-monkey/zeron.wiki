@@ -157,7 +157,7 @@ function component2() {
 
 Our application can now always manage fresh state.
 
-Our application as a function can now run getting and setting state in one place. When an event occurs where our application needs to update, either our whole App-as-a-function can be recalled, or individual components can be recalled.
+Our application as a function can now run getting and setting state in one place. When an event occurs where our application needs to update, either our whole App-as-a-function can be recalled, or individual components can be recalled. This is essentially how Zeron works.
 
 Why not have multiple states? - [Read here](https://github.com/attack-monkey/zeron/wiki/Article:-Immutable-State-Stores).
 
