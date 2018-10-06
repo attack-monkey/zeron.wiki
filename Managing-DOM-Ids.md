@@ -2,9 +2,9 @@ Since Zeron relies heavily on the ids of DOM elements, it would be nice if we co
 
 ## 1. Dynamic Ids
 
-The easiest and preferred way to achieve this is to generate dynamic ids and store them to constants within the componentInstance function.
+The easiest and preferred way to achieve this is to generate dynamic ids and store them to constants within the component-instance function.
 
-eg. In the code below, the componentInstance function is `homeComponent()`.
+eg. In the code below, the component-instance function is `homeComponent()`.
 
 Here we create a dynamic id for a button element...
 
