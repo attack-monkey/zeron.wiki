@@ -59,7 +59,34 @@ export default(state, pushMe) => {
 
 ```
 
-Once the component function has run, the constant is destroyed - releasing it from memory. The DOM however has rendered the DOM with the dynamic id. Any closures that were created using the constant will too know what the id is. For example, the `fromEvent` still holds the `pushMe` constant within it's closure. 
+Once the component function has run, the constant is destroyed - releasing it from memory. The DOM however has rendered the DOM with the dynamic id. Any closures that were created using the constant will too know what the id is. For example, the `fromEvent` still holds the `pushMe` constant within it's closure.
+
+If we need to create a new button in the same component, we can create another constant ...
+
+```javascript
+
+const pushMe2 = 'button-' + genId(); // button-2
+
+```
+
+We know we can't create a constant with a duplicate name - so there's no fear of name duplication there. And even though we assign the result of the same function `'button-' + genId()`, the `genId()` part ensures that the id remains unique.
+
+If we then move onto another component, we could again use...
+
+```javascript
+
+const pushMe = 'button-' + genId(); // button-3
+const pushMe2 = 'button-' + genId(); // button-4
+
+```
+
+Since we're in a new component and the `const`'s are scope-bound to the function we can reuse the names. Once again - since the ids will be unique - everything holds together nicely.
+
+> Note:
+> Upon component re-render - the old id's are removed and replaced with new ones.
+> DOM ids should only be referenced from within the component. 
+> Nothing outside should interact with the internal workings of another component.
+
 
 ## 2. Create a DOM Map
 
