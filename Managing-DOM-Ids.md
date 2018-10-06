@@ -1,6 +1,69 @@
-Since Zeron relies heavily on the ids of DOM elements, it would be nice if we could somehow ensure that the ids were unique.
+Since Zeron relies heavily on the ids of DOM elements, it would be nice if we could somehow ensure that the ids were unique. There are several ways to achieve this.
 
-## Create a DOM Map
+## 1. Dynamic Ids
+
+The easiest and preferred way to achieve this is to generate dynamic ids and store them to constants within the componentInstance function.
+
+eg. In the code below, the componentInstance function is `homeComponent()`.
+
+Here we create a dynamic id for a button element...
+
+```javascript
+
+// home.component.ts
+
+import { component, getState, state, $, getParams } from 'zeron';
+import template from './template';
+import { childComponent } from './child/child.component';
+import { fromEvent } from "rxjs/internal/observable/fromEvent";
+
+
+export function homeComponent() {
+
+  // genId() is an incremental counter across the entire application
+  // It can be used to generate a unique sequential id at any time.
+
+  const pushMe = 'button-' + genId(); // might create something like button-1
+
+  // Now the rest of the component can refer to this unique DOM id
+
+  component(
+    $('#entry-socket'),
+    // We can also pass the id into the template, so it too can refer to the same DOM id
+    template(getState(), pushMe)
+  );
+  fromEvent($(`#${pushMe}`), 'click')
+    .subscribe(() => {
+      updateState('greeting', getParams($(`#${pushMe}`))[0]);
+    });
+
+  childComponent();
+}
+
+```
+
+```javascript
+
+// template.ts
+
+export default(state, pushMe) => {
+  return `
+    <div id="home-component">
+      <h1>${state.greeting}</h1>
+      <button id="${pushMe}" data-params="['hello bob']">push me</button>
+
+      <div id="child-socket"></div>
+    </div>
+  `;
+}
+
+```
+
+Once the component function has run, the constant is destroyed - releasing it from memory. The DOM however has rendered the DOM with the dynamic id. Any closures that were created using the constant will too know what the id is. For example, the `fromEvent` still holds the `pushMe` constant within it's closure. 
+
+## 2. Create a DOM Map
+
+This method is far more laborious and no longer recommended ...
 
 Create a config file in `/configs/domMap.config.ts`
 
