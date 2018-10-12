@@ -1,3 +1,9 @@
+----
+
+# Zeron 3 is coming
+
+----
+
 Welcome to Zeron, a lightweight functional / reactive application framework for typescript
 
 - Zeron omits any propietry html templating - in favour of pure javaScript ${templating}
