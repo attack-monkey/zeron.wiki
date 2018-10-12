@@ -2,6 +2,8 @@
 
 # Zeron 3 is coming
 
+[Zeron3 Docs](https://github.com/attack-monkey/zeron3Docs/wiki)
+
 ----
 
 Welcome to Zeron, a lightweight functional / reactive application framework for typescript
