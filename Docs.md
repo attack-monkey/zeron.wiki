@@ -1,3 +1,13 @@
+----
+
+# Zeron 3 docs can be found here...
+
+[Zeron3 Docs](https://github.com/attack-monkey/zeron3Docs/wiki)
+
+> Read on for Zeron2 docs
+
+----
+
 - [Get Started](https://github.com/attack-monkey/zeron/wiki)
 - [Why Zeron?](https://github.com/attack-monkey/zeron/wiki/Why-Zeron%3F)
 - [Core Concepts](https://github.com/attack-monkey/zeron/wiki/Core-Concepts)
