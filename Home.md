@@ -1,8 +1,10 @@
 ----
 
-# Zeron 3 is coming
+# Zeron 3 is here and the new docs can be found here
 
 [Zeron3 Docs](https://github.com/attack-monkey/zeron3Docs/wiki)
+
+> Read on for Zeron2 docs
 
 ----
 
