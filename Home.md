@@ -2,7 +2,7 @@
 
 # Zeron3 [beta] docs can be found here...
 
-[Zeron3 Beta Docs](https://github.com/attack-monkey/zeron3Docs/wiki)
+[Zeron3](https://github.com/attack-monkey/zeron3Docs/wiki)
 
 > Read on for Zeron2 docs
 
